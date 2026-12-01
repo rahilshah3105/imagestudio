@@ -2,9 +2,7 @@
 .app-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   background-color: var(--bg-darker);
 }
 
@@ -1097,73 +1095,26 @@
    Phase 2 Enhancements Styling (Dropdowns, Wave BG, Footer, Privacy Modal, Card Stack)
    ========================================================================== */
 
-/* Custom Dropdown Trigger & Options */
-.custom-dropdown-container {
-  position: relative;
+/* Shared Mint controls — Image Studio token overrides */
+.mint-select-control,
+.mint-calendar-control,
+.mint-menu-control {
+  --mint-control-bg: var(--bg-dark);
+  --mint-control-panel: var(--bg-dark);
+  --mint-control-hover: var(--bg-card-hover);
+  --mint-control-border: var(--border-color);
+  --mint-control-border-strong: var(--border-hover);
+  --mint-control-text: var(--text-primary);
+  --mint-control-text-muted: var(--text-secondary);
+  --mint-control-accent: var(--primary);
+  --mint-control-accent-soft: var(--primary-glow);
+  --mint-control-radius: var(--radius-sm);
+  --mint-control-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --mint-control-font: var(--font-sans);
+}
+
+.mint-select-control--full {
   width: 100%;
-}
-
-.custom-dropdown-trigger {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--bg-dark);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-  user-select: none;
-}
-
-.custom-dropdown-trigger:hover, .custom-dropdown-trigger.open {
-  border-color: var(--primary);
-  box-shadow: 0 0 8px var(--primary-glow);
-}
-
-.dropdown-chevron {
-  transition: transform var(--transition-fast);
-  color: var(--text-secondary);
-}
-
-.dropdown-chevron.rotated {
-  transform: rotate(180deg);
-}
-
-.custom-dropdown-options-list {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  width: 100%;
-  max-height: 200px;
-  overflow-y: auto;
-  background: var(--bg-dark);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  z-index: 100;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.custom-dropdown-option-item {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.custom-dropdown-option-item:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-primary);
-}
-
-.custom-dropdown-option-item.selected {
-  background: var(--primary);
-  color: #ffffff;
 }
 
 /* No-overlap Vertical Stack Sidebar Items */

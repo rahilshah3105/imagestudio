@@ -8,6 +8,58 @@ import Tesseract from 'tesseract.js';
 import { removeBackground } from '@imgly/background-removal';
 import JSZip from 'jszip';
 import './App.css';
+import './mint-ui/mint.css';
+import { ToolGuide, SponsorCard, DonateCard, AllAppsSection } from './mint-ui';
+
+const GUIDE_SECTIONS = [
+  {
+    heading: 'A private workspace for everyday image work',
+    body: 'Image Studio handles the jobs that usually send files to a server: removing a background, reading text from a screenshot, converting formats, compressing to a target size and applying watermarks. The work happens in your browser with canvas, WebAssembly and local models, so the original file never leaves your device.',
+  },
+  {
+    heading: 'Background removal without an upload',
+    body: 'Enable background removal and the model runs locally in the browser. It works best on subjects with a clear edge against a simple background. For hair, fur or translucent objects, review the result and use the editor to clean up the edges. Large images take longer on low-powered devices because the work is done on your CPU/GPU.',
+  },
+  {
+    heading: 'OCR: extracting text from an image',
+    body: 'Use the OCR/scan operation on screenshots, scanned documents and photos of text. Results are more accurate when the text is sharp, well lit and horizontal. A blurry photo or a low-resolution screenshot will produce errors, so re-capture the source when accuracy matters. Always proofread extracted text before pasting it somewhere important.',
+  },
+  {
+    heading: 'Compression and format conversion',
+    body: 'Target-size compression searches for a quality/scale combination that fits your limit while keeping the image readable. JPG is best for photos, PNG for graphics with sharp edges and transparency, and WebP for a good balance of size and quality. Keep a copy of the original before batch conversion.',
+  },
+  {
+    heading: 'Filters, watermarks and batch edits',
+    body: 'Adjust brightness, contrast, saturation, blur, grayscale, sepia and hue to correct an image before export. Watermarks are applied locally, so there is no external service involved. In batch mode, keep the selected files small enough for your device memory and export in groups if the browser becomes slow.',
+  },
+  {
+    heading: 'Privacy model and limitations',
+    body: 'No image, crop, watermark or extracted text is uploaded. That is the main reason to choose a local editor over a hosted one. It also means there is no cloud undo history: close the tab and the edits are gone unless you exported them. Keep originals backed up and export intermediate versions for important work.',
+  },
+];
+
+const GUIDE_FAQS = [
+  {
+    q: 'Is Image Studio free?',
+    a: 'Yes. All editing, OCR, conversion and batch tools are free. The site may show labelled ads, sponsor messages and an optional premium link to cover hosting costs.',
+  },
+  {
+    q: 'Are my images uploaded?',
+    a: 'No. Every operation runs in your browser. There is no server upload step anywhere in the workflow.',
+  },
+  {
+    q: 'Why can background removal take a while?',
+    a: 'The model runs locally on your device rather than on a server. Processing time depends on image size and device speed. Smaller images finish faster.',
+  },
+  {
+    q: 'Which format should I export?',
+    a: 'JPG for photos, PNG for transparent graphics and WebP when you want smaller files with good quality. Use the target-size compression tool when an upload form has a strict limit.',
+  },
+  {
+    q: 'Can I recover edits after closing the tab?',
+    a: 'No. Edits are held in browser memory. Export your work before closing the tab.',
+  },
+];
 
 const FILTER_PRESETS: Record<string, Partial<ImageFile>> = {
   normal: { brightness: 100, contrast: 100, saturation: 100, blur: 0, grayscale: 0, sepia: 0, invert: 0, hueRotate: 0 },
@@ -293,11 +345,18 @@ function App() {
     return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
   });
 
+  const [activePage, setActivePage] = useState<'editor' | 'apps' | 'guide'>(() => {
+    const hash = window.location.hash.replace('#', '').toLowerCase();
+    return hash === 'apps' || hash === 'guide' ? hash : 'editor';
+  });
+
+  useEffect(() => {
+    window.location.hash = activePage === 'editor' ? '' : activePage;
+  }, [activePage]);
+
   // Bulk Operations State
   const [bulkProgress, setBulkProgress] = useState<{ total: number; current: number; status: string } | null>(null);
 
-  // Privacy Policy Modal State
-  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
   const activeFile = activeFileIndex !== null ? files[activeFileIndex] : null;
   const isBulkMode = selectedFileIds.length > 1;
@@ -309,6 +368,7 @@ function App() {
     } else {
       document.documentElement.classList.remove('light-theme');
     }
+    document.documentElement.setAttribute('data-mint-theme', theme);
     localStorage.setItem('theme', theme);
   }, [theme]);
 
@@ -901,6 +961,78 @@ function App() {
   const rightCol = rightSidebarWidth === 0 ? '0px' : `4px ${rightSidebarWidth}px`;
   const gridColumns = `${leftCol} 1fr ${rightCol}`;
 
+  if (activePage === 'apps') {
+    return (
+      <div className="app-container">
+        <header className="app-header">
+          <div className="app-title-section">
+            <div className="app-logo" style={{ background: 'none', boxShadow: 'none', padding: 0, width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <LayoutGrid size={20} className="text-primary" />
+            </div>
+            <h1>Centralized Image Studio</h1>
+            <span>ALL-IN-ONE</span>
+          </div>
+          <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+            <button className="btn-secondary" onClick={() => setActivePage('editor')} style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
+              Back to Editor
+            </button>
+            <button className="btn-secondary" onClick={() => setActivePage('guide')} style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
+              Guide
+            </button>
+          </div>
+        </header>
+        <main style={{ padding: '24px', flex: 1 }}>
+          <AllAppsSection id="apps" intro="Every active project in the workspace. Local links open the running dev servers; deployed links open the live sites." />
+        </main>
+        <footer className="app-footer">
+          <div className="footer-left">&copy; {new Date().getFullYear()} Centralized Image Studio. All rights reserved.</div>
+        </footer>
+      </div>
+    );
+  }
+
+  if (activePage === 'guide') {
+    return (
+      <div className="app-container">
+        <header className="app-header">
+          <div className="app-title-section">
+            <div className="app-logo" style={{ background: 'none', boxShadow: 'none', padding: 0, width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <LayoutGrid size={20} className="text-primary" />
+            </div>
+            <h1>Centralized Image Studio</h1>
+            <span>ALL-IN-ONE</span>
+          </div>
+          <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+            <button className="btn-secondary" onClick={() => setActivePage('editor')} style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
+              Back to Editor
+            </button>
+            <button className="btn-secondary" onClick={() => setActivePage('apps')} style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
+              Apps
+            </button>
+          </div>
+        </header>
+        <main style={{ padding: '24px', flex: 1 }}>
+          <ToolGuide
+            id="guide"
+            eyebrow="Image guide"
+            title="Edit images locally, without uploading them"
+            intro="Image Studio runs background removal, OCR, conversion, compression and batch work in your browser. This guide explains each operation and why local processing matters."
+            sections={GUIDE_SECTIONS}
+            faqs={GUIDE_FAQS}
+            related={[
+              { label: 'DevMint developer tools', href: 'https://devmint-tools.vercel.app/' },
+              { label: 'InstaMint export analyzer', href: 'https://instautility.netlify.app/' },
+              { label: 'TextMint text utilities', href: 'https://textmint.netlify.app/' },
+            ]}
+          />
+        </main>
+        <footer className="app-footer">
+          <div className="footer-left">&copy; {new Date().getFullYear()} Centralized Image Studio. All rights reserved.</div>
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="app-container">
       {/* Universal Header */}
@@ -910,13 +1042,13 @@ function App() {
             <svg viewBox="0 0 100 100" width="100%" height="100%">
               <defs>
                 <linearGradient id="headerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--primary)" />
-                  <stop offset="50%" stop-color="#ec4899" />
-                  <stop offset="100%" stop-color="var(--secondary)" />
+                  <stop offset="0%" stopColor="var(--primary)" />
+                  <stop offset="50%" stopColor="#ec4899" />
+                  <stop offset="100%" stopColor="var(--secondary)" />
                 </linearGradient>
                 <linearGradient id="headerWandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#fbcfe8" />
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#fbcfe8" />
                 </linearGradient>
                 <filter id="headerNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="3" result="blur" />
@@ -926,10 +1058,10 @@ function App() {
                   </feMerge>
                 </filter>
               </defs>
-              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#headerLogoGrad)" stroke-width="4" stroke-dasharray="6 4" opacity="0.3" />
-              <path d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z" fill="none" stroke="url(#headerLogoGrad)" stroke-width="4.5" stroke-linejoin="round" filter="url(#headerNeonGlow)" />
-              <circle cx="50" cy="50" r="22" fill="#0d1117" stroke="url(#headerLogoGrad)" stroke-width="3" />
-              <path d="M50 28 L50 38 M69 39 L60 44 M69 61 L60 56 M50 72 L50 62 M31 61 L40 56 M31 39 L40 44" stroke="url(#headerLogoGrad)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#headerLogoGrad)" strokeWidth="4" strokeDasharray="6 4" opacity="0.3" />
+              <path d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z" fill="none" stroke="url(#headerLogoGrad)" strokeWidth="4.5" strokeLinejoin="round" filter="url(#headerNeonGlow)" />
+              <circle cx="50" cy="50" r="22" fill="#0d1117" stroke="url(#headerLogoGrad)" strokeWidth="3" />
+              <path d="M50 28 L50 38 M69 39 L60 44 M69 61 L60 56 M50 72 L50 62 M31 61 L40 56 M31 39 L40 44" stroke="url(#headerLogoGrad)" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
               <circle cx="50" cy="50" r="14" fill="url(#headerLogoGrad)" opacity="0.6" />
               <circle cx="46" cy="46" r="6" fill="#ffffff" opacity="0.45" />
               <path d="M22 78 L72 28 C74 26 77 26 79 28 L82 31 C84 33 84 36 82 38 L32 88 Z" fill="url(#headerWandGrad)" opacity="0.95" />
@@ -982,6 +1114,21 @@ function App() {
             title={`Toggle ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'dark' ? <Sun size={14} className="text-warning" /> : <Moon size={14} className="text-primary" />}
+          </button>
+
+          <button
+            className="btn-secondary"
+            onClick={() => setActivePage('apps')}
+            style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
+          >
+            Apps
+          </button>
+          <button
+            className="btn-secondary"
+            onClick={() => setActivePage('guide')}
+            style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
+          >
+            Guide
           </button>
 
           {files.length > 0 && (
@@ -1102,6 +1249,17 @@ function App() {
         />
       )}
 
+      <div className="mint-container" style={{ paddingBottom: 26 }}>
+        <div className="mint-grid mint-grid-2">
+          <SponsorCard
+            title="Reach creators who work with images"
+            description="Image Studio users are editing, compressing and exporting files. A storage, design or privacy sponsor fits naturally here."
+            cta="Ask about placement"
+          />
+          <DonateCard />
+        </div>
+      </div>
+
       {/* Universal Footer */}
       <footer className="app-footer">
         <div className="footer-left">
@@ -1121,31 +1279,17 @@ function App() {
             💎 Premium Upgrades
           </a>
           <span style={{ opacity: 0.3 }}>|</span>
-          <button className="footer-link-btn" onClick={() => setShowPrivacyModal(true)}>
+          <a className="footer-link-btn" href="/privacy.html">
             Privacy Policy
-          </button>
+          </a>
+          <a className="footer-link-btn" href="/terms.html">
+            Terms
+          </a>
+          <a className="footer-link-btn" href="/contact.html">
+            Contact
+          </a>
         </div>
       </footer>
-
-      {/* Privacy Notice Modal Overlay */}
-      {showPrivacyModal && (
-        <div className="privacy-modal-backdrop" onClick={() => setShowPrivacyModal(false)}>
-          <div className="privacy-modal-content glass-panel animate-fade-in" onClick={(e) => e.stopPropagation()}>
-            <h2>Privacy Policy</h2>
-            <div className="privacy-modal-body">
-              <p style={{ margin: 0 }}><strong>100% Client-Side Processing</strong></p>
-              <p style={{ margin: 0 }}>Your privacy is our utmost priority. All image editing operations, including AI background removal, OCR text scanning, format conversion, and adjustments, are executed entirely client-side inside your browser.</p>
-              <p style={{ margin: 0 }}><strong>Zero Data Transfers</strong></p>
-              <p style={{ margin: 0 }}>No image files, cropped bounds, watermarks, or text extractions are ever uploaded to any external servers. All operations happen in-memory locally on your device.</p>
-              <p style={{ margin: 0 }}><strong>Completely Free & Secure</strong></p>
-              <p style={{ margin: 0 }}>By using native browser features, WebAssembly, and local models, this application is completely free, secure, and preserves your full copyright with zero server leaks.</p>
-            </div>
-            <button className="btn-primary" onClick={() => setShowPrivacyModal(false)} style={{ marginTop: '1.5rem', width: '100%' }}>
-              I Understand
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Mobile Sticky command options at bottom */}
       <div className="mobile-nav-bar">
