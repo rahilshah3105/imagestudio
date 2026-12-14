@@ -9,7 +9,8 @@ import { removeBackground } from '@imgly/background-removal';
 import JSZip from 'jszip';
 import './App.css';
 import './mint-ui/mint.css';
-import { ToolGuide, SponsorCard, DonateCard, AllAppsSection } from './mint-ui';
+import { ToolGuide, SponsorCard, AllAppsSection } from './mint-ui';
+// import { DonateCard } from './mint-ui'; // Donate section temporarily disabled
 
 const GUIDE_SECTIONS = [
   {
@@ -1075,7 +1076,7 @@ function App() {
           <span>ALL-IN-ONE</span>
         </div>
         
-        <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+        <div className="app-header-actions">
           {/* Smartlink Pro Features */}
           <a 
             href="https://www.effectivecpmnetwork.com/fkwr1d6jt?key=016d048bc11f59589fd9852063a40abf" 
@@ -1250,13 +1251,13 @@ function App() {
       )}
 
       <div className="mint-container" style={{ paddingBottom: 26 }}>
-        <div className="mint-grid mint-grid-2">
+        <div className="mint-grid">
           <SponsorCard
             title="Reach creators who work with images"
             description="Image Studio users are editing, compressing and exporting files. A storage, design or privacy sponsor fits naturally here."
             cta="Ask about placement"
           />
-          <DonateCard />
+          {/* <DonateCard /> — donate section temporarily disabled */}
         </div>
       </div>
 
