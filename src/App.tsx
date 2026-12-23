@@ -9,8 +9,8 @@ import { removeBackground } from '@imgly/background-removal';
 import JSZip from 'jszip';
 import './App.css';
 import './mint-ui/mint.css';
-import { ToolGuide, SponsorCard, AllAppsSection } from './mint-ui';
-// import { DonateCard } from './mint-ui'; // Donate section temporarily disabled
+import { ToolGuide, AllAppsSection } from './mint-ui';
+// import { SponsorCard, DonateCard } from './mint-ui'; // Sponsor/Donate sections temporarily disabled
 
 const GUIDE_SECTIONS = [
   {
@@ -1250,6 +1250,7 @@ function App() {
         />
       )}
 
+      {/* SponsorCard & DonateCard temporarily disabled
       <div className="mint-container" style={{ paddingBottom: 26 }}>
         <div className="mint-grid">
           <SponsorCard
@@ -1257,9 +1258,10 @@ function App() {
             description="Image Studio users are editing, compressing and exporting files. A storage, design or privacy sponsor fits naturally here."
             cta="Ask about placement"
           />
-          {/* <DonateCard /> — donate section temporarily disabled */}
+          <DonateCard />
         </div>
       </div>
+      */}
 
       {/* Universal Footer */}
       <footer className="app-footer">

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Trash2, FileImage, HelpCircle, ChevronLeft, Edit2, Download } from 'lucide-react';
 import type { ImageFile } from '../types';
 import { UploadZone } from './UploadZone';
-import { AdBanner } from './AdBanner';
+// import { AdBanner } from './AdBanner';
 
 interface SidebarProps {
   files: ImageFile[];
@@ -230,7 +230,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             })}
           </div>
         )}
-        <AdBanner type="banner320" />
+        {/* <AdBanner type="banner320" /> — ad section temporarily disabled */}
       </div>
     </div>
   );

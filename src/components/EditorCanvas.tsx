@@ -3,7 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { ZoomIn, ZoomOut, Maximize, Pipette, Crop, Eye, RefreshCw, Clipboard, Menu, Settings, Copy } from 'lucide-react';
 import type { ImageFile } from '../types';
 import { UploadZone } from './UploadZone';
-import { AdBanner } from './AdBanner';
+// import { AdBanner } from './AdBanner';
 
 interface EditorCanvasProps {
   activeFile: ImageFile | null;
@@ -528,7 +528,7 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
             <h3 style={{ marginBottom: '1rem' }}>Central Image Operations</h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>Paste (Ctrl+V) anywhere or use dropzone below to start</p>
             <UploadZone onAddFiles={onAddFiles} compact={false} />
-            <AdBanner type="native" />
+            {/* <AdBanner type="native" /> — ad section temporarily disabled */}
           </div>
         ) : (
           <div
@@ -670,7 +670,7 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
         )}
       </div>
 
-      {activeFile && <AdBanner type="banner728" />}
+      {/* {activeFile && <AdBanner type="banner728" />} — ad section temporarily disabled */}
 
       {/* Footer Info / Pixel Inspection details */}
       <div className="canvas-status-bar">
