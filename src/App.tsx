@@ -974,6 +974,9 @@ function App() {
             <span>ALL-IN-ONE</span>
           </div>
           <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+            <a href="https://mintkit.onrender.com/" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem', textDecoration: 'none' }}>
+              ToolTrove ↗
+            </a>
             <button className="btn-secondary" onClick={() => setActivePage('editor')} style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>
               Back to Editor
             </button>
@@ -986,7 +989,7 @@ function App() {
           <AllAppsSection id="apps" intro="Every active project in the workspace. Local links open the running dev servers; deployed links open the live sites." />
         </main>
         <footer className="app-footer">
-          <div className="footer-left">&copy; {new Date().getFullYear()} Centralized Image Studio. All rights reserved.</div>
+          <div className="footer-left">&copy; {new Date().getFullYear()} Centralized Image Studio · Part of <a href="https://mintkit.onrender.com/" target="_blank" rel="noopener noreferrer" className="footer-link-btn">ToolTrove</a></div>
         </footer>
       </div>
     );
@@ -1077,6 +1080,23 @@ function App() {
         </div>
         
         <div className="app-header-actions">
+          <a
+            href="https://mintkit.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+            style={{
+              padding: '0.4rem 0.8rem',
+              fontSize: '0.8rem',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem'
+            }}
+            title="Visit ToolTrove Hub"
+          >
+            ToolTrove ↗
+          </a>
           {/* Smartlink Pro Features */}
           <a 
             href="https://www.effectivecpmnetwork.com/fkwr1d6jt?key=016d048bc11f59589fd9852063a40abf" 
@@ -1282,6 +1302,9 @@ function App() {
             💎 Premium Upgrades
           </a>
           <span style={{ opacity: 0.3 }}>|</span>
+          <a className="footer-link-btn" href="https://mintkit.onrender.com/" target="_blank" rel="noopener noreferrer">
+            ToolTrove
+          </a>
           <a className="footer-link-btn" href="/privacy.html">
             Privacy Policy
           </a>
