@@ -16,6 +16,16 @@ export const ALL_APPS = [
     iconKey: "code",
   },
   {
+    name: "Image Studio",
+    url: "https://image-editor-studio.netlify.app/",
+    localUrl: "http://localhost:5175/",
+    description: "Local-first image editor: background removal, OCR, compression, conversion and batch tools.",
+    tag: "Images",
+    theme: "images",
+    color: "#06b6d4",
+    iconKey: "image",
+  },
+  {
     name: "InstaMint",
     url: "https://instautility.netlify.app/",
     localUrl: "http://localhost:5176/",
@@ -24,16 +34,6 @@ export const ALL_APPS = [
     theme: "social",
     color: "#ec4899",
     iconKey: "instagram",
-  },
-  {
-    name: "Mintkit/ToolTrove",
-    url: "https://mintkit.onrender.com/apps",
-    localUrl: "http://localhost:5177/",
-    description: "A unified Mintkit hub for developer tools, media tools, finance utilities and project discovery.",
-    tag: "All-in-one hub",
-    theme: "developer-tools",
-    color: "#7c3aed",
-    iconKey: "code",
   },
   {
     name: "NewsPulse",
